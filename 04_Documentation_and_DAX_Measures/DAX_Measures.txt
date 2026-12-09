@@ -1,0 +1,152 @@
+EV Charging Analytics | 56 DAX measures
+Create each formula separately using Modeling > New measure. This reference reconstructs previously discussed measures and includes suggested additions; it is not an export from the PBIX file.
+Format rate, growth and quality-score measures as Percentage without multiplying by 100. Format revenue in INR.
+Dimension counts include unknown placeholders where present; they do not necessarily represent active customers or physical chargers. Revenue sums available charging costs; missing costs remain a limitation.
+Time intelligence requires a continuous date table and active date relationship. Data Quality Score checks selected row-level rules; duplicates and unmatched keys are separate checks.
+
+01  Core business KPIs
+Total Sessions = COUNTROWS(Charging_Sessions_Clean)
+
+Total Energy (kWh) = SUM(Charging_Sessions_Clean[Energy_kWh])
+
+Total Revenue = SUM(Charging_Sessions_Clean[Charging_Cost_INR])
+
+Total Charging Hours = SUM(Charging_Sessions_Clean[Duration_Hours])
+
+Average Revenue per Session = DIVIDE([Total Revenue], [Total Sessions], 0)
+
+Average Energy per Session = DIVIDE([Total Energy (kWh)], [Total Sessions], 0)
+
+Average Charging Duration = DIVIDE([Total Charging Hours], [Total Sessions], 0)
+
+Average Energy per Hour = DIVIDE([Total Energy (kWh)], [Total Charging Hours], 0)
+
+02  Session performance and demand
+Successful Sessions = CALCULATE([Total Sessions],
+    Charging_Sessions_Clean[Session_Status] = "Completed")
+
+Failed Sessions = CALCULATE([Total Sessions],
+    Charging_Sessions_Clean[Session_Status] = "Failed")
+
+Cancelled Sessions = CALCULATE([Total Sessions],
+    Charging_Sessions_Clean[Session_Status] = "Cancelled")
+
+Peak Hour Sessions = CALCULATE([Total Sessions],
+    Charging_Sessions_Clean[Peak_Hour_Flag] = "Yes")
+
+Non Peak Hour Sessions = CALCULATE([Total Sessions],
+    Charging_Sessions_Clean[Peak_Hour_Flag] = "No")
+
+Session Success Rate (%) = DIVIDE([Successful Sessions], [Total Sessions], 0)
+
+Failed Session Rate (%) = DIVIDE([Failed Sessions], [Total Sessions], 0)
+
+Cancellation Rate (%) = DIVIDE([Cancelled Sessions], [Total Sessions], 0)
+
+Peak Hour Percentage = DIVIDE([Peak Hour Sessions], [Total Sessions], 0)
+
+Peak Hour Revenue = CALCULATE([Total Revenue],
+    Charging_Sessions_Clean[Peak_Hour_Flag] = "Yes")
+
+Non-Peak Hour Revenue = CALCULATE([Total Revenue],
+    Charging_Sessions_Clean[Peak_Hour_Flag] = "No")
+
+03  Station, customer and vehicle analysis
+Total Charging Stations = DISTINCTCOUNT(Stations[Station_ID])
+
+Total Chargers = DISTINCTCOUNT(Chargers[Charger_ID])
+
+Sessions per Station = DIVIDE([Total Sessions], [Total Charging Stations], 0)
+
+Sessions per Charger = DIVIDE([Total Sessions], [Total Chargers], 0)
+
+Energy per Station = DIVIDE([Total Energy (kWh)], [Total Charging Stations], 0)
+
+Revenue per Station = DIVIDE([Total Revenue], [Total Charging Stations], 0)
+
+Total Customers = DISTINCTCOUNT(Customers[Customer_ID])
+
+Total Vehicles = DISTINCTCOUNT(Vehicles[Vehicle_ID])
+
+Average Sessions per Customer = DIVIDE([Total Sessions], [Total Customers], 0)
+
+Average Energy per Vehicle = DIVIDE([Total Energy (kWh)], [Total Vehicles], 0)
+
+Average Revenue per Customer = DIVIDE([Total Revenue], [Total Customers], 0)
+
+Completed Sessions per Customer = DIVIDE([Successful Sessions], [Total Customers], 0)
+
+04  Time intelligence
+Revenue YTD = TOTALYTD([Total Revenue], 'Date'[Full_Date])
+
+Energy YTD = TOTALYTD([Total Energy (kWh)], 'Date'[Full_Date])
+
+Sessions YTD = TOTALYTD([Total Sessions], 'Date'[Full_Date])
+
+Previous Year Revenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Full_Date]))
+
+Previous Month Revenue = CALCULATE([Total Revenue], PREVIOUSMONTH('Date'[Full_Date]))
+
+Revenue Growth (%) = DIVIDE([Total Revenue] - [Previous Year Revenue],
+    [Previous Year Revenue])
+
+Monthly Revenue Growth (%) = DIVIDE([Total Revenue] - [Previous Month Revenue],
+    [Previous Month Revenue])
+
+05  Data quality validation
+Total Records = COUNTROWS(Charging_Sessions_Clean)
+
+Unique Sessions = DISTINCTCOUNT(Charging_Sessions_Clean[Session_ID])
+
+Duplicate Sessions = [Total Records] - [Unique Sessions]
+
+Missing Session IDs = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        ISBLANK(Charging_Sessions_Clean[Session_ID]) ||
+        Charging_Sessions_Clean[Session_ID] = "")), 0)
+
+Missing Energy Values = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        ISBLANK(Charging_Sessions_Clean[Energy_kWh]))), 0)
+
+Missing Revenue Values = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        ISBLANK(Charging_Sessions_Clean[Charging_Cost_INR]))), 0)
+
+Negative Energy Records = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        Charging_Sessions_Clean[Energy_kWh] < 0)), 0)
+
+Unknown Customer Records = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        Charging_Sessions_Clean[Customer_ID] = "unknown_customer")), 0)
+
+Unknown Station Records = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        Charging_Sessions_Clean[Station_ID] = "unknown_station")), 0)
+
+Invalid Session Timings = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+        NOT ISBLANK(Charging_Sessions_Clean[Session_Start]) &&
+        NOT ISBLANK(Charging_Sessions_Clean[Session_End]) &&
+        Charging_Sessions_Clean[Session_End] < Charging_Sessions_Clean[Session_Start])), 0)
+
+Valid Session Records = COALESCE(COUNTROWS(FILTER(Charging_Sessions_Clean,
+    NOT ISBLANK(Charging_Sessions_Clean[Session_ID]) &&
+    Charging_Sessions_Clean[Session_ID] <> "" &&
+    NOT ISBLANK(Charging_Sessions_Clean[Energy_kWh]) &&
+    Charging_Sessions_Clean[Energy_kWh] >= 0 &&
+    NOT ISBLANK(Charging_Sessions_Clean[Charging_Cost_INR]) &&
+    NOT ISBLANK(Charging_Sessions_Clean[Session_Start]) &&
+    NOT ISBLANK(Charging_Sessions_Clean[Session_End]) &&
+    Charging_Sessions_Clean[Session_End] >= Charging_Sessions_Clean[Session_Start]
+)), 0)
+
+Data Quality Score = DIVIDE([Valid Session Records], [Total Records], 0)
+
+06  Dynamic report titles
+Selected City Title = SELECTEDVALUE(Locations[City], "All / Multiple Cities")
+
+Station Revenue Title = "Total Revenue by Station | " & [Selected City Title]
+
+Station Detail Title = "STATION PERFORMANCE - " &
+    SELECTEDVALUE(Stations[Station_Name], "All / Multiple Stations")
+
+Selected Customer City = SELECTEDVALUE(Customers[Home_City], "All / Multiple Cities")
+
+Selected Vehicle Model = SELECTEDVALUE(Vehicles[Vehicle_Model], "All / Multiple Models")
+
+Vehicle Energy Title = "Energy Consumption | " & [Selected Vehicle Model]
