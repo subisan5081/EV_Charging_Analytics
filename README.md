@@ -9,36 +9,57 @@
 
 ## 📌 Project Overview
 
-An end-to-end Business Intelligence and Data Analytics project developed using Microsoft Power BI to analyse Electric Vehicle (EV) charging station performance, revenue generation, energy consumption, customer behaviour and operational reliability.
+An end-to-end Business Intelligence and Data Analytics project developed using Microsoft Power BI to analyse Electric Vehicle (EV) charging operations, revenue, energy consumption, customer behaviour and charging station performance.
 
-This project transforms raw, unclean synthetic data into meaningful business insights through data cleaning, transformation, star schema modelling, DAX calculations and interactive dashboard development.
+The project transforms raw synthetic data into meaningful business insights using Power Query, DAX, star schema modelling and interactive dashboards.
+
+![Executive Overview](03_Screenshots/01_Executive_Overview.png)
+
+---
+
+## 📑 Table of Contents
+
+- [Business Objectives](#-business-objectives)
+- [Tools and Technologies](#-tools-and-technologies)
+- [Key Performance Indicators](#-key-performance-indicators)
+- [Dataset Description](#-dataset-description)
+- [Project Workflow](#-project-workflow)
+- [Data Cleaning](#-data-cleaning-and-transformation)
+- [Data Modelling](#-data-modelling)
+- [Dashboard Preview](#-dashboard-preview)
+- [DAX Measures](#-dax-measures)
+- [Business Insights](#-key-business-insights)
+- [Repository Structure](#-repository-structure)
+- [Project Downloads](#-project-downloads)
+- [How to Run](#-how-to-run-this-project)
+- [Author](#-author)
 
 ---
 
 ## 🎯 Business Objectives
 
-- Analyse EV charging station performance.
-- Monitor revenue and energy consumption.
+- Monitor EV charging station performance.
+- Analyse revenue and energy consumption.
 - Identify high-demand charging locations.
-- Evaluate charging session success and failure rates.
-- Analyse customer behaviour and vehicle charging preferences.
+- Evaluate charging session completion and failure rates.
+- Understand customer behaviour and vehicle preferences.
 - Compare charger-type performance.
-- Understand payment method distribution.
-- Identify data quality issues.
+- Analyse payment method distribution.
+- Monitor data quality and identify inconsistencies.
 - Support data-driven business decisions.
 
 ---
 
-## 🛠️ Tools & Technologies
+## 🛠️ Tools and Technologies
 
-| Tool | Purpose |
+| Technology | Purpose |
 |---|---|
-| Microsoft Power BI | Dashboard development and visualization |
+| Microsoft Power BI | Dashboard development |
 | Microsoft Excel | Source dataset |
 | Power Query | Data cleaning and transformation |
-| DAX | Business calculations and KPIs |
+| DAX | Measures and KPI calculations |
 | Star Schema | Data modelling |
-| GitHub | Version control and project documentation |
+| GitHub | Version control and documentation |
 
 ---
 
@@ -47,9 +68,9 @@ This project transforms raw, unclean synthetic data into meaningful business ins
 | KPI | Value |
 |---|---:|
 | Total Charging Sessions | 10,347 |
-| Total Revenue | ₹41,59,109.24 |
+| Total Recorded Revenue | ₹41,59,109.24 |
 | Total Energy Consumption | 3,48,091.78 kWh |
-| Customer Records | 2,201 |
+| Customer Dimension Records | 2,201 |
 | Station Dimension Records | 151 |
 | Charger Dimension Records | 12 |
 | Average Revenue per Session | ₹401.96 |
@@ -60,17 +81,19 @@ This project transforms raw, unclean synthetic data into meaningful business ins
 | Session Completion Rate | 59.4% |
 | Data Quality Score | 87.00% |
 
-> Revenue represents recorded charging costs. Dimension counts may include unknown placeholder records.
+> All results are based on synthetic data. Dimension counts may include unknown placeholder records.
 
 ---
 
 ## 🗃️ Dataset Description
 
-The project uses a synthetic EV charging dataset containing 10 core interconnected tables.
+The analytical model consists of 10 core interconnected tables.
 
 ### Fact Table
 
-- Charging_Sessions_Clean
+| Table | Description |
+|---|---|
+| Charging_Sessions_Clean | Charging transactions, energy consumption, revenue and session information |
 
 ### Dimension Tables
 
@@ -78,17 +101,15 @@ The project uses a synthetic EV charging dataset containing 10 core interconnect
 |---|---|
 | Customers | Customer demographics and segmentation |
 | Vehicles | Electric vehicle information |
-| Stations | Charging station details |
+| Stations | Charging station information |
 | Locations | Geographical information |
 | Chargers | Charger specifications |
 | Operators | Charging network operators |
 | Payments | Payment method information |
-| Platforms | Booking platform details |
+| Platforms | Booking platform information |
 | Date | Calendar and time-based analysis |
 
-### Dataset Download
-
-[Download Raw Dataset](01_Dataset/EV_Charging_Unclean.xlsx)
+[Download Raw Excel Dataset](01_Dataset/EV_Charging_Unclean.xlsx)
 
 ---
 
@@ -105,13 +126,14 @@ flowchart TD
     G --> H[Interactive Features]
     H --> I[Business Insights]
     I --> J[Project Documentation]
+    J --> K[GitHub Portfolio]
 ```
 
 ---
 
-## 🧹 Data Cleaning & Transformation
+## 🧹 Data Cleaning and Transformation
 
-The following data cleaning techniques were applied using Power Query:
+The following techniques were applied using Power Query:
 
 - Removed duplicate session records.
 - Removed unnecessary spaces using Trim.
@@ -132,7 +154,7 @@ The following data cleaning techniques were applied using Power Query:
 
 ## 🔗 Data Modelling
 
-The project uses a Star Schema-based analytical model consisting of one central fact table and nine core dimension tables.
+The project uses a star schema-based analytical model consisting of one central fact table and nine core dimension tables.
 
 ### Modelling Concepts
 
@@ -144,25 +166,26 @@ The project uses a Star Schema-based analytical model consisting of one central 
 - Calendar-based analysis
 - Relationship ambiguity management
 
-### Data Model Screenshot
+### Star Schema Data Model
 
 ![Star Schema](03_Screenshots/08_Star_Schema.png)
 
 ---
 
-# 📈 Dashboard Preview
+## 📈 Dashboard Preview
 
-## 1️⃣ Executive Overview
+The project contains four main analytical dashboards and three supporting report pages.
+
+### 1️⃣ Executive Overview
 
 Provides a comprehensive overview of EV charging operations and overall business performance.
 
-### Key Metrics
+**Key Analysis:**
 
 - Total charging sessions
 - Total revenue
 - Total energy consumption
-- Total customers
-- Total charging stations
+- Customer and station counts
 - Average energy per session
 - Monthly charging sessions
 - Session status distribution
@@ -171,11 +194,11 @@ Provides a comprehensive overview of EV charging operations and overall business
 
 ---
 
-## 2️⃣ Revenue & Energy Analysis
+### 2️⃣ Revenue & Energy Analysis
 
-Analyses financial performance and electricity consumption across locations, vehicle models and payment methods.
+Analyses financial performance and electricity consumption across cities, vehicle models and payment methods.
 
-### Key Analysis
+**Key Analysis:**
 
 - Energy consumption by city
 - Revenue by vehicle model
@@ -188,11 +211,11 @@ Analyses financial performance and electricity consumption across locations, veh
 
 ---
 
-## 3️⃣ Station & Charger Performance
+### 3️⃣ Station & Charger Performance
 
 Evaluates charging station demand and charger-type performance.
 
-### Key Analysis
+**Key Analysis:**
 
 - Charging station revenue
 - Sessions by charging station
@@ -205,11 +228,11 @@ Evaluates charging station demand and charger-type performance.
 
 ---
 
-## 4️⃣ Customer & Vehicle Analysis
+### 4️⃣ Customer & Vehicle Analysis
 
 Explores customer behaviour, vehicle distribution and charging preferences.
 
-### Key Analysis
+**Key Analysis:**
 
 - Customers by home city
 - Vehicle model distribution
@@ -222,23 +245,23 @@ Explores customer behaviour, vehicle distribution and charging preferences.
 
 ---
 
-## 5️⃣ Station Detailed Analysis — Drill-through
+### 5️⃣ Station Detailed Analysis — Drill-through
 
-A dedicated drill-through page that allows users to investigate individual charging station performance.
+A dedicated drill-through page that enables users to investigate individual charging station performance.
 
-### Features
+**Features:**
 
-- Dynamic station-specific title
+- Dynamic station-specific titles
 - Station-level KPI cards
 - Monthly revenue analysis
 - Monthly session analysis
 - Payment method analysis
 - Session status analysis
 - Vehicle model analysis
-- Detailed charging transaction table
+- Detailed transaction table
 - Back navigation button
 
-### Example: Station 002
+#### Example: Station 002
 
 | KPI | Value |
 |---|---:|
@@ -247,13 +270,16 @@ A dedicated drill-through page that allows users to investigate individual charg
 | Total Revenue | ₹25,425.27 |
 | Average Revenue per Session | ₹373.90 |
 | Average Charging Duration | 2.48 Hours |
-| Session Success Rate | 64.71% |
+| Completed Sessions | 44 |
+| Cancelled Sessions | 14 |
+| Failed Sessions | 10 |
+| Session Completion Rate | 64.71% |
 
 ![Station Detailed Analysis](03_Screenshots/05_Station_Details.png)
 
 ---
 
-## 6️⃣ Data Quality & Validation
+### 6️⃣ Data Quality & Validation
 
 A dedicated validation dashboard developed to monitor data reliability and identify inconsistencies.
 
@@ -269,17 +295,17 @@ A dedicated validation dashboard developed to monitor data reliability and ident
 | Missing Revenue Values | Approximately 1K |
 | Data Quality Score | 87.00% |
 
-The remaining data quality issues are retained and documented for transparency.
+Remaining data quality issues are documented for transparency and future improvement.
 
 ![Data Quality Dashboard](03_Screenshots/06_Data_Quality.png)
 
 ---
 
-## 7️⃣ Custom Table Tooltip
+### 7️⃣ Custom Table Tooltip
 
-A custom report-page tooltip designed to display additional contextual business information.
+A custom report-page tooltip designed to provide additional contextual business information.
 
-### Tooltip Metrics
+**Tooltip Metrics:**
 
 - Total energy consumption
 - Total charging sessions
@@ -294,30 +320,30 @@ A custom report-page tooltip designed to display additional contextual business 
 
 ## 🧮 DAX Measures
 
-DAX measures were developed to calculate business KPIs, operational performance, customer behaviour and data quality.
+DAX measures support KPI calculations, revenue analysis, customer behaviour analysis, operational performance and data quality monitoring.
 
-### Total Sessions
+### Example: Total Sessions
 
 ```dax
 Total Sessions =
 COUNTROWS(Charging_Sessions_Clean)
 ```
 
-### Total Revenue
+### Example: Total Revenue
 
 ```dax
 Total Revenue =
 SUM(Charging_Sessions_Clean[Charging_Cost_INR])
 ```
 
-### Total Energy
+### Example: Total Energy
 
 ```dax
 Total Energy (kWh) =
 SUM(Charging_Sessions_Clean[Energy_kWh])
 ```
 
-### Average Revenue per Session
+### Example: Average Revenue per Session
 
 ```dax
 Average Revenue per Session =
@@ -328,7 +354,7 @@ DIVIDE(
 )
 ```
 
-### Average Energy per Session
+### Example: Average Energy per Session
 
 ```dax
 Average Energy per Session =
@@ -339,7 +365,7 @@ DIVIDE(
 )
 ```
 
-### Successful Sessions
+### Example: Successful Sessions
 
 ```dax
 Successful Sessions =
@@ -349,7 +375,7 @@ CALCULATE(
 )
 ```
 
-### Session Success Rate
+### Example: Session Success Rate
 
 ```dax
 Session Success Rate =
@@ -360,12 +386,12 @@ DIVIDE(
 )
 ```
 
-Format the above measure as a percentage.
+Format the success rate measure as a percentage.
 
 ### Complete DAX Documentation
 
-- [DAX Measures PDF](04_Documentation/DAX_Measures.pdf)
-- [DAX Measures Text File](04_Documentation/DAX_Measures.txt)
+- [DAX Measures PDF](04_Documentation_and_DAX_Measures/DAX_Measures.pdf)
+- [DAX Measures Text File](04_Documentation_and_DAX_Measures/DAX_Measures.txt)
 
 ---
 
@@ -375,7 +401,7 @@ Format the above measure as a percentage.
 |---|---|
 | Interactive Slicers | Dynamic report filtering |
 | Dropdown Slicers | Space-efficient filtering |
-| Custom Table Tooltips | Additional contextual insights |
+| Custom Tooltips | Additional contextual insights |
 | Page Navigator | Easy dashboard navigation |
 | Bookmarks | Saved report states |
 | Reset Filters | Restore default selections |
@@ -389,15 +415,31 @@ Format the above measure as a percentage.
 
 ## 💡 Key Business Insights
 
+### Revenue and Energy
+
+- The dataset contains approximately ₹41.59 lakh in recorded charging revenue.
+- Total energy consumption is approximately 348K kWh.
 - Ahmedabad leads the displayed city-level energy consumption.
 - Citroen EC3 leads the displayed vehicle-model energy consumption.
+
+### Charging Station Performance
+
 - DC Fast chargers account for the highest displayed charger-type session volume.
-- Individual customers represent the largest customer-type session segment.
 - Approximately 59.4% of charging sessions were completed.
-- Approximately 20.5% of charging sessions failed.
-- Approximately 20.1% of charging sessions were cancelled.
+- Approximately 20.5% of sessions failed.
+- Approximately 20.1% of sessions were cancelled.
+
+### Customer Behaviour
+
+- Individual customers represent the largest customer-type session segment.
+- Customers recorded an average of 4.70 sessions per customer dimension record.
 - Revenue is broadly distributed across five payment methods.
+
+### Data Quality
+
+- No duplicate sessions were reported in the validation dashboard.
 - Missing revenue values and invalid session timings require further investigation.
+- Unknown customer and station identifiers highlight opportunities for improved source-data validation.
 
 ---
 
@@ -410,13 +452,16 @@ Format the above measure as a percentage.
 - Investigate missing charging revenue values.
 - Improve timestamp validation at the source.
 - Develop targeted services for frequently charging customer segments.
+- Introduce automated data quality monitoring.
+
+These recommendations are illustrative and based on synthetic project data.
 
 ---
 
 ## 📂 Repository Structure
 
 ```text
-EV_Charging_Analytics/
+EV-Charging-Station-Performance-Analytics-PowerBI/
 │
 ├── 01_Dataset/
 │   └── EV_Charging_Unclean.xlsx
@@ -434,7 +479,7 @@ EV_Charging_Analytics/
 │   ├── 07_Custom_Tooltip.png
 │   └── 08_Star_Schema.png
 │
-├── 04_Documentation/
+├── 04_Documentation_and_DAX_Measures/
 │   ├── DAX_Measures.pdf
 │   ├── DAX_Measures.txt
 │   └── EV_Charging_Analytics_Project_Documentation.docx
@@ -446,24 +491,65 @@ EV_Charging_Analytics/
 
 ---
 
-## 📥 How to Run This Project
+## 📥 Project Downloads
 
-1. Clone or download this repository.
-2. Install Microsoft Power BI Desktop.
-3. Open the `02_PowerBI` folder.
-4. Open `EV_Charging_Analytics.pbix`.
-5. If necessary, update the Excel source file path through Data Source Settings.
-6. Refresh the dataset.
-7. Explore the interactive dashboard pages.
-8. Use slicers, tooltips and drill-through features.
+| Resource | Download Link |
+|---|---|
+| Raw Excel Dataset | [Download Dataset](01_Dataset/EV_Charging_Unclean.xlsx) |
+| Power BI Report | [Download PBIX](02_PowerBI/EV_Charging_Analytics.pbix) |
+| Dashboard Screenshots | [View Screenshots](03_Screenshots/) |
+| DAX Measures PDF | [Download PDF](04_Documentation_and_DAX_Measures/DAX_Measures.pdf) |
+| DAX Measures TXT | [Download TXT](04_Documentation_and_DAX_Measures/DAX_Measures.txt) |
+| Complete Project Report | [Download Documentation](04_Documentation_and_DAX_Measures/EV_Charging_Analytics_Project_Documentation.docx) |
+| Documentation Folder | [View All Documentation](04_Documentation_and_DAX_Measures/) |
 
-### Power BI Project File
+---
 
-[Download Power BI Report](02_PowerBI/EV_Charging_Analytics.pbix)
+## 💻 How to Run This Project
 
-### Project Documentation
+### Step 1: Clone the Repository
 
-[Download Complete Project Report](04_Documentation/EV_Charging_Analytics_Project_Documentation.docx)
+```bash
+git clone https://github.com/subisan5081/EV-Charging-Station-Performance-Analytics-PowerBI.git
+```
+
+Alternatively, click the green Code button and select Download ZIP.
+
+### Step 2: Install Power BI Desktop
+
+Download and install Microsoft Power BI Desktop.
+
+https://powerbi.microsoft.com/desktop/
+
+### Step 3: Open the Power BI File
+
+Navigate to:
+
+```text
+02_PowerBI/EV_Charging_Analytics.pbix
+```
+
+Open the PBIX file using Power BI Desktop.
+
+### Step 4: Configure the Data Source
+
+If the source file path is different:
+
+1. Open Power BI Desktop.
+2. Select Transform Data.
+3. Open Data Source Settings.
+4. Select Change Source.
+5. Choose the downloaded Excel dataset.
+6. Click Close & Apply.
+7. Refresh the dataset.
+
+### Step 5: Explore the Dashboard
+
+- Navigate between report pages.
+- Apply interactive slicers.
+- Hover over visuals to view custom tooltips.
+- Use drill-through to explore station performance.
+- Review the data quality validation page.
 
 ---
 
@@ -472,10 +558,11 @@ EV_Charging_Analytics/
 - The project uses synthetic data for educational and portfolio purposes.
 - Some records contain missing revenue values.
 - Unknown customer and station identifiers remain.
+- Invalid session timings require further validation.
 - Station and charger counts represent dimension records.
-- Physical charger utilization requires additional operating-hour and availability data.
+- Physical charger utilization requires additional availability and operating-hour data.
 - Real-time monitoring is not implemented.
-- Business insights are illustrative and do not represent verified real-world EV market performance.
+- Business insights do not represent verified real-world EV market performance.
 
 ---
 
@@ -488,8 +575,9 @@ EV_Charging_Analytics/
 - Python-based exploratory data analysis.
 - Automated data refresh.
 - Customer segmentation using clustering.
-- Dynamic electricity pricing optimization.
+- Dynamic electricity pricing analysis.
 - Geographical charging station expansion analysis.
+- Physical charger utilization monitoring.
 
 ---
 
@@ -497,24 +585,25 @@ EV_Charging_Analytics/
 
 - Data Cleaning
 - Data Transformation
+- Data Validation
 - Exploratory Data Analysis
-- Data Modelling
+- Star Schema Modelling
 - DAX Programming
 - Business Intelligence
 - Data Visualization
 - KPI Development
 - Dashboard Designing
-- Data Quality Validation
 - Business Problem Solving
 - Technical Documentation
+- GitHub Version Control
 
 ---
 
 ## 🏁 Conclusion
 
-The EV Charging Station Utilization & Performance Analytics project demonstrates an end-to-end business intelligence workflow, transforming raw EV charging data into an interactive analytical solution.
+The EV Charging Station Utilization & Performance Analytics project demonstrates an end-to-end Business Intelligence workflow, transforming raw EV charging data into an interactive analytical solution.
 
-The project highlights practical skills in Power BI, Power Query, DAX, data modelling, data visualization and business analysis relevant to the role of a Data Analyst.
+The project showcases practical skills in Power BI, Power Query, DAX, data modelling, data visualization, data quality validation and business analysis.
 
 ---
 
@@ -524,12 +613,21 @@ The project highlights practical skills in Power BI, Power Query, DAX, data mode
 
 **Aspiring Data Analyst | Data Science Enthusiast**
 
+### Technical Skills
+
 - Python
 - SQL
+- MySQL
 - Microsoft Power BI
 - Microsoft Excel
+- Pandas
+- NumPy
 - Data Analytics
 - Data Visualization
+
+### Connect With Me
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/subisan5081)
 
 ---
 
@@ -545,10 +643,10 @@ See the [LICENSE](LICENSE) file for details.
 
 If you find this project useful, consider giving this repository a star.
 
-**Thank you for visiting my project!**
+Thank you for visiting my project!
 
 ---
 
 <p align="center">
-    ⚡ Turning Raw Data into Meaningful Business Insights ⚡
+  <b>⚡ Turning Raw Data into Meaningful Business Insights ⚡</b>
 </p>
